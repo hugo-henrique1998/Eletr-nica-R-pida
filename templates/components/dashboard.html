@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <!-- Título -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0"> Dashboard</h2>
+
+    <a href="{% url 'components:componente_list' %}" class="btn btn-outline-secondary">
+      Voltar
+    </a>
+  </div>
+
+  <!-- Gráfico -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title mb-3"> Itens mais pesquisados</h5>
+      <canvas id="graficoBuscas" height="120"></canvas>
+    </div>
+  </div>
+
+  <!-- Alertas de estoque -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title mb-3">Alertas de Estoque (≤ 2)</h5>
+
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Nome</th>
+              <th class="text-center">Quantidade</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in alertas %}
+            <tr class="table-warning">
+              <td>{{ c.nome }}</td>
+              <td class="text-center fw-bold text-danger">
+                {{ c.quantidade }}
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="2" class="text-center text-muted">
+                Nenhum alerta de estoque.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Nunca buscados -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="card-title mb-0"> Componentes nunca buscados</h5>
+
+        <a href="{% url 'components:export_nunca_buscados_csv' %}"
+           class="btn btn-sm btn-outline-success">
+          Exportar CSV
+        </a>
+      </div>
+
+      {% if nunca_buscados %}
+        <ul class="list-group list-group-flush">
+          {% for c in nunca_buscados %}
+            <li class="list-group-item">
+              {{ c.nome }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted mb-0">
+          Todos os componentes já foram buscados.
+        </p>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const labels = [
+    {% for c in mais_pesquisados %}
+      "{{ c.nome }}",
+    {% endfor %}
+  ];
+
+  const data = [
+    {% for c in mais_pesquisados %}
+      {{ c.total_buscas }},
+    {% endfor %}
+  ];
+
+  const ctx = document.getElementById('graficoBuscas').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Número de buscas',
+        data: data,
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}{{ componente.nome }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+          <!-- Título -->
+          <h3 class="mb-4">
+            {{ componente.nome }}
+          </h3>
+
+          <!-- Informações -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <p><strong>Descrição:</strong><br>{{ componente.descricao|default:"—" }}</p>
+              <p><strong>Quantidade:</strong> {{ componente.quantidade }}</p>
+              <p><strong>Localização:</strong> {{ componente.localizacao|default:"—" }}</p>
+            </div>
+
+            <div class="col-md-6">
+              {% if componente.imagem %}
+                <p><strong>Imagem do Produto:</strong></p>
+                <img src="{{ componente.imagem.url }}"
+                     class="img-fluid rounded border"
+                     alt="Imagem do componente">
+              {% else %}
+                <p class="text-muted">Sem imagem cadastrada.</p>
+              {% endif %}
+            </div>
+          </div>
+
+          <hr>
+
+          <!-- Datasheet -->
+          <div class="mt-4">
+            <h5 class="mb-3">Datasheet</h5>
+
+            {% if componente.datasheet %}
+              {% if componente.datasheet.url|lower|slice:"-4:" == ".pdf" %}
+                <div class="ratio ratio-4x3 border rounded">
+                  <embed src="{{ componente.datasheet.url }}"
+                         type="application/pdf">
+                </div>
+              {% else %}
+                <img src="{{ componente.datasheet.url }}"
+                     class="img-fluid rounded border"
+                     alt="Datasheet do componente">
+              {% endif %}
+            {% else %}
+              <p class="text-muted">Nenhum datasheet disponível.</p>
+            {% endif %}
+          </div>
+
+          <!-- Ações -->
+          <div class="d-flex justify-content-between mt-4">
+            <a href="{% url 'components:componente_search' %}"
+               class="btn btn-outline-secondary">
+              Voltar
+            </a>
+
+            <div class="d-flex gap-2">
+              <a href="{% url 'components:componente_update' componente.pk %}"
+                 class="btn btn-outline-primary">
+                Editar
+              </a>
+
+              <a href="{% url 'components:componente_delete' componente.pk %}"
+                 class="btn btn-outline-danger">
+                Excluir
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}

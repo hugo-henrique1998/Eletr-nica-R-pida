@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Excluir Componente{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+
+      <div class="card border-danger shadow-sm">
+        <div class="card-body p-4 text-center">
+
+          <!-- Ícone / Título -->
+          <h4 class="text-danger mb-3">
+            Excluir Componente
+          </h4>
+
+          <!-- Mensagem -->
+          <p class="mb-4">
+            Deseja realmente excluir o componente<br>
+            <strong>{{ componente.nome }}</strong>?
+          </p>
+
+          <!-- Ações -->
+          <form method="post" class="d-flex justify-content-center gap-3">
+            {% csrf_token %}
+
+            <a href="{% url 'components:componente_list' %}"
+               class="btn btn-outline-secondary">
+              Cancelar
+            </a>
+
+            <button type="submit"
+                    class="btn btn-danger">
+              Confirmar Exclusão
+            </button>
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}

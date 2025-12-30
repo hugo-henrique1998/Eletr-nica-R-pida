@@ -1,0 +1,47 @@
+# Ambiente virtual
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+*.log
+*.pot
+*.py[cod]
+*.swp
+*.DS_Store
+env/
+venv/
+# Arquivos de log e checkpoints
+
+*.pth
+
+# Cache / metadados
+*.cache
+*.pkl
+*.db
+*.sqlite
+
+# Dados brutos e processados
+media/*
+
+# Mas manter a própria pasta
+!media/.gitkeep
+
+# Arquivos temporários
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# Configurações específicas do sistema ou IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Arquivos de sistema
+*.~*
+*~
+
+

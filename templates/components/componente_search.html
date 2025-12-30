@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Buscar Componentes{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <!-- Cabeçalho -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Buscar Componentes</h2>
+
+    <a href="{% url 'components:componente_list' %}" class="btn btn-outline-secondary">
+      Voltar
+    </a>
+  </div>
+
+  <!-- Formulário de busca -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+      <form method="get">
+        <div class="input-group">
+          <input
+            type="text"
+            name="q"
+            class="form-control"
+            placeholder="Digite o nome ou localização do componente"
+            value="{{ query|default:'' }}"
+          >
+          <button class="btn btn-primary" type="submit">
+            Buscar
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Resultados -->
+  {% if query %}
+    <h5 class="mb-3">
+      Resultados para <strong>"{{ query }}"</strong>
+      <span class="text-muted">
+        ({{ resultados|length }} encontrado{{ resultados|length|pluralize }})
+      </span>
+    </h5>
+
+    {% if resultados %}
+      <div class="card shadow-sm">
+        <div class="card-body p-0">
+
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Nome</th>
+                <th>Localização</th>
+                <th class="text-center">Quantidade</th>
+                <th class="text-end">Ações</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for c in resultados %}
+              <tr>
+                <td>{{ c.nome }}</td>
+                <td>{{ c.localizacao }}</td>
+                <td class="text-center">
+                  {{ c.quantidade }}
+                </td>
+                <td class="text-end">
+                  <a href="{% url 'components:componente_detail' c.pk %}"
+                     class="btn btn-sm btn-outline-primary">
+                    Ver detalhes
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+
+          </table>
+
+        </div>
+      </div>
+    {% else %}
+      <div class="alert alert-warning">
+        Nenhum componente encontrado.
+      </div>
+    {% endif %}
+  {% endif %}
+
+</div>
+{% endblock %}

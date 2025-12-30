@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5 col-lg-4">
+
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+
+        <h3 class="text-center mb-4">Entrar no sistema</h3>
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          <div class="mb-3">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+          </div>
+
+          <div class="mb-3">
+            {{ form.password.label_tag }}
+            {{ form.password }}
+          </div>
+
+          {% if form.errors %}
+            <div class="alert alert-danger text-center">
+              Usuário ou senha inválidos
+            </div>
+          {% endif %}
+
+          <div class="d-grid mb-3">
+            <button class="btn btn-primary">
+              Entrar
+            </button>
+          </div>
+        </form>
+
+        <!-- Recuperação de senha -->
+        <div class="text-center">
+          <a href="{% url 'password_reset' %}" class="small">
+            Esqueci minha senha
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

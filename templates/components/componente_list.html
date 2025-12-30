@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Componentes{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <!-- Cabeçalho -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="mb-0">Componentes Eletrônicos</h2>
+      <small class="text-muted">
+        Logado como: <strong>{{ request.user.username }}</strong>
+      </small>
+    </div>
+
+  </div>
+
+  <!-- Ações -->
+  <div class="mb-3 d-flex flex-wrap gap-2">
+    <a href="{% url 'components:componente_create' %}" class="btn btn-primary">
+      Novo Componente
+    </a>
+
+    <a href="{% url 'components:componente_search' %}" class="btn btn-outline-secondary">
+      Buscar
+    </a>
+
+    <a href="{% url 'components:dashboard' %}" class="btn btn-outline-info">
+      Dashboard
+    </a>
+
+    <!-- Usuários (único botão) -->
+    <a href="{% url 'user_list' %}" class="btn btn-outline-dark">
+      Usuários
+    </a>
+  </div>
+
+  <!-- Tabela -->
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+      <table class="table table-hover table-striped mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Nome</th>
+            <th class="text-center">Quantidade</th>
+            <th class="text-end">Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for c in componentes %}
+          <tr>
+            <td>
+              <a href="{% url 'components:componente_detail' c.pk %}">
+                {{ c.nome }}
+              </a>
+            </td>
+
+            <td class="text-center">
+              {{ c.quantidade }}
+            </td>
+
+            <td class="text-end">
+              <a href="{% url 'components:componente_update' c.pk %}"
+                 class="btn btn-sm btn-outline-primary">
+                Editar
+              </a>
+
+              <a href="{% url 'components:componente_delete' c.pk %}"
+                 class="btn btn-sm btn-outline-danger">
+                Excluir
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="3" class="text-center text-muted py-4">
+              Nenhum componente cadastrado.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
